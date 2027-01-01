@@ -400,6 +400,13 @@
   #bosstext { display:inline-block; max-width:88vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #stats, #godmg { max-width:92vw; }
   .sitem .info h4 { max-width:52vw; }
+
+  /* ---------- Dropdown sections (main menu) ---------- */
+  .menu-section-label.dd { cursor:pointer; user-select:none; -webkit-user-select:none; }
+  .menu-section-label.dd:active { filter:brightness(1.25); }
+  .dd-arrow { display:inline-block; margin-right:6px; transition:transform .22s; color:var(--gold); font-size:11px; }
+  .menu-section-label.dd.closed .dd-arrow { transform:rotate(-90deg); }
+  #stagerow.dd-hide, #classrow.dd-hide, #records.dd-hide { display:none !important; }
 </style>
 </head>
 <body>
@@ -436,14 +443,15 @@
   </div>
   <div class="orn"><span>◆</span></div>
   <div id="soulsbar" class="souls-chip">🔮 <span id="soulscount">0</span> روح</div>
-  <div class="records">
+  <div class="menu-section-label dd" data-dd="records">السجلات <span class="dd-arrow">▾</span></div>
+  <div class="records" id="records">
     <div class="rec"><div class="rec-ico">🌊</div><div class="rec-val" id="recWave">0</div><div class="rec-lbl">أعلى موجة</div></div>
     <div class="rec"><div class="rec-ico">💀</div><div class="rec-val" id="recKills">0</div><div class="rec-lbl">أعلى قتلات</div></div>
     <div class="rec"><div class="rec-ico">⚔️</div><div class="rec-val" id="recDmg">0</div><div class="rec-lbl">أعلى ضرر</div></div>
   </div>
-  <div class="menu-section-label">اختر أرض المعركة</div>
+  <div class="menu-section-label dd" data-dd="stagerow">اختر أرض المعركة <span class="dd-arrow">▾</span></div>
   <div id="stagerow" aria-label="المراحل"></div>
-  <div class="menu-section-label">اختر بطلك</div>
+  <div class="menu-section-label dd" data-dd="classrow">اختر بطلك <span class="dd-arrow">▾</span></div>
   <div id="classrow">
     <div class="card class-card selected" data-class="necro" role="button" tabindex="0" aria-label="اختيار النكرومانسر">
       <div class="ico">💀</div><h3>النكرومانسر</h3>
@@ -500,6 +508,7 @@
   <div class="setrow"><span>الصوت والموسيقى</span><button class="btn ghost" id="setmute">مفعّل</button></div>
   <div class="setrow"><span>اهتزاز الكاميرا</span><button class="btn ghost" id="setshake">مفعّل</button></div>
   <div class="setrow"><span>أرقام الضرر</span><button class="btn ghost" id="setdmg">مفعّلة</button></div>
+  <div class="setrow"><span>⚔ الوضع الخامل — قتال وجمع أثناء الغياب</span><button class="btn ghost" id="setidle">مفعّل</button></div>
   <div class="setrow"><span>مسح التقدم والمشتريات</span><button class="btn ghost danger" id="resetsave">مسح الحفظ</button></div>
   <button class="btn" id="settingsback" style="margin-top:16px">رجوع</button>
 </div>
@@ -541,7 +550,7 @@ const TAU = Math.PI*2;
 
 // ================= SAVE / SHOP =================
 const SAVE_KEY = 'nw_save_v1';
-const SAVE_DEFAULTS = {version:2,souls:0,pets:{},skins:{default:true},skin:'default',ups:{},stageUnlocked:1,stageDone:{},bestWave:0,bestKills:0,bestDmg:0,opt:{shake:true,dmg:true,mute:false,quality:'auto'}};
+const SAVE_DEFAULTS = {version:2,souls:0,pets:{},skins:{default:true},skin:'default',ups:{},stageUnlocked:1,stageDone:{},bestWave:0,bestKills:0,bestDmg:0,opt:{shake:true,dmg:true,mute:false,quality:'auto',idle:true}};
 let SAVE = JSON.parse(JSON.stringify(SAVE_DEFAULTS));
 try {
   const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
@@ -666,6 +675,20 @@ const SHOP = {
 const upCost = u => Math.round(u.cost * Math.pow(u.mul, SAVE.ups[u.id]||0));
 
 let shopTab = 'pets', menuStage = 1, selectedClass = 'necro';
+// Dropdown toggles — القائمة الرئيسية النظيفة
+document.querySelectorAll('.menu-section-label.dd').forEach(l=>{
+  l.addEventListener('click', ()=>{
+    const t = $(l.dataset.dd); if(!t) return;
+    t.classList.toggle('dd-hide'); l.classList.toggle('closed');
+    sfx('click');
+  });
+});
+// الحالة الافتراضية: سجلات ومراحل مطوية، الأبطال مفتوحة
+document.querySelectorAll('.menu-section-label.dd').forEach(l=>{
+  if(l.dataset.dd==='records' || l.dataset.dd==='stagerow'){
+    const t=$(l.dataset.dd); if(t){ t.classList.add('dd-hide'); l.classList.add('closed'); }
+  }
+});
 function renderStages(){
   menuStage = Math.min(menuStage, SAVE.stageUnlocked||1);
   if(menuStage < 1) menuStage = 1;
@@ -747,6 +770,7 @@ $('optmute').onclick=()=>setMuted(!SAVE.opt.mute);
 $('setquality').onchange=e=>applyQuality(e.target.value);
 $('optquality').onclick=()=>{ const modes=['auto','high','low'], next=modes[(modes.indexOf(SAVE.opt.quality)+1)%3]; applyQuality(next); };
 $('setshake').onclick=$('optshake').onclick=()=>{ SAVE.opt.shake=!SAVE.opt.shake; persist(); refreshOptBtns(); };
+$('setidle').onclick=()=>{ SAVE.opt.idle=!SAVE.opt.idle; persist(); refreshOptBtns(); if(!SAVE.opt.idle&&G&&G.idle) idleStop(true); };
 $('setdmg').onclick=()=>{ SAVE.opt.dmg=!SAVE.opt.dmg; persist(); refreshOptBtns(); };
 $('resetsave').onclick=()=>{
   if(!confirm('هل تريد فعلاً مسح كل الأرواح والمشتريات والتقدم؟ لا يمكن التراجع.')) return;
@@ -2088,6 +2112,39 @@ function updatePets(dt){
   }
 }
 
+// ================= IDLE MODE (قتال أثناء الغياب) =================
+let idleTimer=null;
+function idleStart(){
+  if(!G || !running || pause || !SAVE.opt.idle || G.idle) return;
+  G.idle = { t0:Date.now(), kills0:G.kills, souls0:G.bonusSouls||0 };
+  document.title='\u2694 خمول — نجاة الموجات';
+  idleTimer=setInterval(idleTick,1000);
+}
+function idleTick(){
+  if(!G || !running || !G.idle){ idleStop(false); return; }
+  const p=G.player;
+  const k=Math.max(1,Math.round((0.6+G.wave*0.16)*(1+p.lvl*0.03)*(0.7+Math.random()*0.6)));
+  G.kills+=k; G.bonusSouls=(G.bonusSouls||0)+k;
+  p.xp+=k*0.8;
+  while(p.xp>=p.xpn){ p.xp-=p.xpn; p.lvl++; p.xpn=Math.ceil((5+p.lvl*3)/p.xpMul); }
+  G.ult.charge=Math.min(G.ult.need,G.ult.charge+k*0.5);
+  let drain=(1.0+G.wave*0.28)-(p.regen||0);
+  if(drain>0) p.hp-=drain;
+  if(p.hp<=p.maxhp*0.25){ p.hp=p.maxhp*0.25; idleStop(true); } // ينجو ويتوقف عند ضعفه
+}
+function idleStop(survived){
+  if(idleTimer){ clearInterval(idleTimer); idleTimer=null; }
+  if(!G||!G.idle) return;
+  const away=Math.round((Date.now()-G.idle.t0)/1000);
+  const dk=G.kills-G.idle.kills0, ds=(G.bonusSouls||0)-G.idle.souls0;
+  document.title='نجاة الموجات — أساطير الظلام';
+  if(away>5){
+    const mm=Math.floor(away/60), ss=String(away%60).padStart(2,'0');
+    toast('\u2694 أثناء غيابك ('+mm+':'+ss+'): '+dk+' قتلة، +'+ds+' أرواح'+(survived?' — نجوت بصعوبة!':''));
+  }
+  G.idle=null;
+}
+
 // ================= INPUT =================
 const stick = $('stick'), knob = $('knob');
 addEventListener('touchstart', e=>{
@@ -2218,9 +2275,11 @@ function activateUlt(){
 $('ultbtn').addEventListener('touchstart', e=>{ e.preventDefault(); activateUlt(); }, {passive:false});
 $('ultbtn').addEventListener('mousedown', e=>{ e.preventDefault(); activateUlt(); });
 document.addEventListener('visibilitychange', ()=>{
-  if(document.hidden && running && !pause && $('levelup').style.display !== 'flex'){
-    togglePause();
-  }
+  if(document.hidden){
+    if(running && !pause && $('levelup').style.display !== 'flex'){
+      if(SAVE.opt.idle) idleStart(); else togglePause();
+    }
+  } else if(G && G.idle){ idleStop(true); }
 });
 
 // مُحسِّن الأداء التكيفي: يخفض التأثيرات إذا انخفضت السلاسة
@@ -2250,6 +2309,7 @@ function refreshOptBtns(){
   $('setshake').textContent=SAVE.opt.shake?'مفعّل':'معطّل';
   $('setdmg').textContent=SAVE.opt.dmg?'مفعّلة':'معطّلة';
   $('setquality').value=SAVE.opt.quality;
+  if($('setidle')) $('setidle').textContent=SAVE.opt.idle?'مفعّل':'معطّل';
 }
 function togglePause(){
   if(!running) return;
