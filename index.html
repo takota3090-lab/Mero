@@ -659,7 +659,7 @@ function newGame(clsId, stageId){
     streak:0, streakT:0, bestStreak:0, buffT:0, buffSpd:0, buffDmg:0, buffMag:0, buffRegen:0,
     shrine:null, shrineT:70,
     obstacles: genObstacles(),
-    skills: { [c.skill]: { lvl:1, element:null, surge:0 } },
+    skills: { [c.skill]: { lvl:1, element:null, surge:0, name:SKILLS[c.skill].name } },
     passives: {}, wpn: { lvl:1, t:0.5, sp:0 },
     joys: { active:false, id:null, ox:0, oy:0, dx:0, dy:0 },
     bossWave:false, special:null, ult:{charge:0, need:100, active:0}, bonusSouls:0,
@@ -827,7 +827,7 @@ function showLevelUp(){
         ${isElem ? '<div class="special">⭐ Lv5: اختر عنصراً!</div>' : ''}
         <div class="lvl">Lv ${cur} → ${nx}</div>`;
       d.onclick = ()=>{
-        const sk2 = G.skills[u.id] || (G.skills[u.id] = {lvl:0, element:null, surge:0});
+        const sk2 = G.skills[u.id] || (G.skills[u.id] = {lvl:0, element:null, surge:0, name:SKILLS[u.id].name});
         sk2.lvl++;
         if(sk2.lvl === 5 && !sk2.element) showElementChoice(u.id);
         else closeLevelUp();
@@ -875,6 +875,8 @@ function closeLevelUp(){ $('levelup').style.display='none'; pause=false; }
 function levelUp(){
   const p = G.player;
   p.lvl++; p.xp = 0; p.xpn = Math.ceil((5 + p.lvl*3) / p.xpMul);
+  G.joys.active = false; G.joys.id = null; G.joys.dx = 0; G.joys.dy = 0;
+  knob.style.left='38px'; knob.style.top='38px';
   pause = true; showLevelUp();
 }
 
@@ -1076,7 +1078,7 @@ function runSkills(dt){
       case 'graveAura': {
         for(const e of G.enemies){ if(e.hp<=0) continue;
           if(Math.hypot(e.x-p.x, e.y-p.y) < cfg.radius + e.r){
-            e.hp -= cfg.dps*dt;
+            e.hp -= cfg.dps*dt; G.dmgStats[s.name]=(G.dmgStats[s.name]||0)+cfg.dps*dt; G.dmgTotal+=cfg.dps*dt;
             e.slowT = Math.max(e.slowT||0, 0.3); e.slowF = Math.max(e.slowF||0, cfg.slow);
             if(Math.random() < dt*3) G.parts.push({x:e.x+rand(-8,8),y:e.y+rand(-8,8),vx:0,vy:-30,life:.4,max:.4,color:'#8a6aff',r:2.5}); } }
         break; }
@@ -1253,7 +1255,7 @@ function runSkills(dt){
           vx:0, vy:0, life:.4, max:.4, color:'#8a9ab8', r:2});
         for(const e of G.enemies){ if(e.hp<=0) continue;
           if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){
-            e.hp -= cfg.dps*dt; e.hitT = 0.06;
+            e.hp -= cfg.dps*dt; e.hitT = 0.06; G.dmgStats[s.name]=(G.dmgStats[s.name]||0)+cfg.dps*dt; e.hitT = 0.06; G.dmgTotal+=cfg.dps*dt; e.hitT = 0.06;
             e.slowT = Math.max(e.slowT||0, 0.25); e.slowF = Math.max(e.slowF||0, cfg.slow); } }
         break; }
       case 'pestilence': {
@@ -1297,7 +1299,7 @@ function runSkills(dt){
             if(d < cfg.radius + e.r && d > 30){ any=true;
               const a = Math.atan2(p.y-e.y, p.x-e.x);
               e.x += Math.cos(a)*130*dt*10; e.y += Math.sin(a)*130*dt*10;
-              e.hp -= cfg.dmg*dt*3; e.hitT = 0.06; } }
+              e.hp -= cfg.dmg*dt*3; e.hitT = 0.06; G.dmgStats[s.name]=(G.dmgStats[s.name]||0)+cfg.dmg*dt*3; e.hitT = 0.06; G.dmgTotal+=cfg.dmg*dt*3; e.hitT = 0.06; } }
           if(any && Math.random()<dt*12) G.parts.push({x:p.x+rand(-60,60), y:p.y+rand(-60,60), vx:0, vy:-40, life:.35, max:.35, color:'#b48aff', r:2.5});
           if(!any) st.grip = 0.4; else st.grip = cfg.interval;
         }
@@ -1379,7 +1381,7 @@ function runSkills(dt){
             vx:0, vy:0, life:.35, max:.35, color:'#8affc9', r:2.5}); }
         for(const e of G.enemies){ if(e.hp<=0) continue;
           if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){
-            e.hp -= cfg.dps*dt; e.hitT = 0.06;
+            e.hp -= cfg.dps*dt; e.hitT = 0.06; G.dmgStats[s.name]=(G.dmgStats[s.name]||0)+cfg.dps*dt; e.hitT = 0.06; G.dmgTotal+=cfg.dps*dt; e.hitT = 0.06;
             e.slowT = Math.max(e.slowT||0, 0.2); e.slowF = Math.max(e.slowF||0, 0.2); } }
         break; }
       case 'deathSentence': {
@@ -1396,7 +1398,7 @@ function runSkills(dt){
       case 'lichAura': {
         for(const e of G.enemies){ if(e.hp<=0) continue;
           if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){
-            e.hp -= cfg.dps*dt; e.hitT = 0.05;
+            e.hp -= cfg.dps*dt; e.hitT = 0.05; G.dmgStats[s.name]=(G.dmgStats[s.name]||0)+cfg.dps*dt; e.hitT = 0.05; G.dmgTotal+=cfg.dps*dt; e.hitT = 0.05;
             e.slowT = Math.max(e.slowT||0, 0.2); e.slowF = Math.max(e.slowF||0, 0.15); } }
         if(Math.random()<dt*6) G.parts.push({x:p.x+rand(-1,1)*cfg.radius*0.8, y:p.y+rand(-1,1)*cfg.radius*0.8,
           vx:0, vy:-25, life:.4, max:.4, color:'#7a5aa8', r:2});
@@ -1752,7 +1754,7 @@ addEventListener('touchstart', e=>{
 }, {passive:false});
 addEventListener('touchmove', e=>{
   e.preventDefault();
-  if(!G) return;
+  if(!G || pause || !running) return;
   for(const t of e.changedTouches){
     if(G.joys.active && t.identifier === G.joys.id){
       let dx = t.clientX - G.joys.ox, dy = t.clientY - G.joys.oy;
@@ -1768,6 +1770,15 @@ addEventListener('touchend', e=>{
   for(const t of e.changedTouches){
     if(G.joys.active && t.identifier === G.joys.id){
       G.joys.active=false; G.joys.dx=0; G.joys.dy=0;
+      knob.style.left='38px'; knob.style.top='38px';
+    }
+  }
+});
+addEventListener('touchcancel', e=>{
+  if(!G) return;
+  for(const t of e.changedTouches){
+    if(G.joys.active && t.identifier === G.joys.id){
+      G.joys.active=false; G.joys.id=null; G.joys.dx=0; G.joys.dy=0;
       knob.style.left='38px'; knob.style.top='38px';
     }
   }
@@ -2119,7 +2130,8 @@ function update(dt){
       const ta = G.skills.thornsArmor;
       if(ta && ta.lvl>0 && (!G._thornCd || G.t > G._thornCd)){ G._thornCd = G.t + 0.4;
         const tc = getStats('thornsArmor');
-        e.hp -= tc.dmg; const ka = Math.atan2(e.y-p.y, e.x-p.x);
+        e.hp -= tc.dmg; G.dmgStats[SKILLS.thornsArmor.name]=(G.dmgStats[SKILLS.thornsArmor.name]||0)+tc.dmg; G.dmgTotal+=tc.dmg;
+        const ka = Math.atan2(e.y-p.y, e.x-p.x);
         e.x += Math.cos(ka)*tc.knock; e.y += Math.sin(ka)*tc.knock;
         G.parts.push({x:p.x,y:p.y,x2:e.x,y2:e.y,life:.1,max:.1,color:'#dfe8f0',slash:true}); }
       p.hp -= dmg; p.iframes = 0.6; G.hitFlash = 0.3; G.shake = 6;
@@ -2931,6 +2943,7 @@ function gameOver(){
   $('gameover').querySelector('h1').textContent = '💀 انتهت اللعبة';
   $('gameover').querySelector('h1').style.color = '#ffd76a';
   $('stats').innerHTML = `${CLASS.ico} ${CLASS.name} • ${G.stageCfg.ico} ${G.stageCfg.name}<br>وصلت للموجة <b>${G.wave}</b> • أفضل موجة: <b>${SAVE.bestWave||G.wave}</b> 🏆<br>القتلى: <b>${G.kills}</b> • المستوى: <b>${G.player.lvl}</b><br>الوقت: <b>${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</b><br><span style="color:#b48aff">+${earned} 🔮 روح</span>`;
+  $('godmg').innerHTML = '<div class="dptitle">📊 أكثر 5 مصادر ضرراً</div><div id="godmgl">' + dmgStatsHTML(5) + '</div>';
   $('gameover').style.display = 'flex';
 }
 document.querySelectorAll('.class-card').forEach(c=>{
