@@ -10,7 +10,9 @@
   html,body { width:100%; height:100%; overflow:hidden; background:#0a0a12; touch-action:none; overscroll-behavior:none; }
   #game { display:block; position:fixed; inset:0; }
   .overlay { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    background:rgba(5,5,12,0.88); z-index:10; font-family:'Segoe UI',Tahoma,sans-serif; color:#eee; text-align:center; padding:16px; }
+    background:rgba(5,5,12,0.88); z-index:10; font-family:'Segoe UI',Tahoma,sans-serif; color:#eee; text-align:center; padding:16px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-y; }
+  html, body { position:fixed; inset:0; }
   .overlay h1 { font-size:clamp(24px,7vw,44px); color:#ffd76a; text-shadow:0 0 24px rgba(255,180,60,.6); margin-bottom:4px; }
   .overlay h2 { font-size:clamp(16px,4.5vw,24px); color:#c9b8ff; margin-bottom:12px; text-shadow:0 0 16px rgba(150,100,255,.5); }
   .overlay p { font-size:clamp(12px,3.6vw,16px); color:#aab; margin-bottom:14px; line-height:1.7; }
@@ -77,8 +79,19 @@
     color:#fff; font-size:22px; z-index:7; display:none; align-items:center; justify-content:center; font-family:inherit;
     touch-action:manipulation; }
   @media (pointer:coarse) {
-    #pausebtn, #speedbtn, #ultbtn { min-width:52px; min-height:52px; font-size:20px !important; }
-    .btn { padding:14px 42px; }
+    #pausebtn, #speedbtn, #ultbtn { min-width:46px; min-height:46px; font-size:17px !important; }
+    .btn { padding:11px 32px; }
+  }
+  @media (max-width:520px) {
+    .card .ico { font-size:24px; margin-bottom:3px; }
+    .class-card .ico { font-size:32px; }
+    .card h3 { font-size:12.5px; }
+    #hudtext { font-size:11px; }
+    #bigmsg { font-size:clamp(17px,5.5vw,30px); }
+    #dashbtn { width:62px; height:62px; font-size:24px; }
+    .overlay h1 { font-size:clamp(20px,6vw,34px); }
+    .btn { padding:10px 28px; font-size:14px; }
+    .stage-btn { width:48px; height:54px; font-size:16px; }
   }
   #stats { font-size:15px; color:#ccd; line-height:2; margin-bottom:18px; }
   #stats b { color:#ffd76a; }
@@ -1742,19 +1755,21 @@ function update(dt){
 }
 
 // ================= DRAW =================
+const ZOOM = 0.74; // كاميرا أبعد — ترى مساحة أكبر من ساحة المعركة
 function draw(){
   const p = G.player;
   ctx.fillStyle = G.stageCfg.bg; ctx.fillRect(0,0,W,H);
   const doShake = G.shake && (!SAVE.opt || SAVE.opt.shake);
-  const shX = doShake ? rand(-G.shake,G.shake) : 0;
-  const shY = doShake ? rand(-G.shake,G.shake) : 0;
-  const cx = W/2 - camX + shX, cy = H/2 - camY + shY;
-  ctx.save(); ctx.translate(cx, cy);
+  const shX = doShake ? rand(-G.shake,G.shake)*ZOOM : 0;
+  const shY = doShake ? rand(-G.shake,G.shake)*ZOOM : 0;
+  const cx = W/2 - camX*ZOOM + shX, cy = H/2 - camY*ZOOM + shY;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(ZOOM, ZOOM);
 
   const gs = 90;
   ctx.strokeStyle = G.stageCfg.grid; ctx.lineWidth = 1;
-  const gx0 = Math.floor((camX - W/2)/gs)*gs, gx1 = camX + W/2 + gs;
-  const gy0 = Math.floor((camY - H/2)/gs)*gs, gy1 = camY + H/2 + gs;
+  const vw = W/(2*ZOOM), vh = H/(2*ZOOM); // نصف أبعاد المنطقة المرئية (عالم)
+  const gx0 = Math.floor((camX - vw)/gs)*gs, gx1 = camX + vw + gs;
+  const gy0 = Math.floor((camY - vh)/gs)*gs, gy1 = camY + vh + gs;
   ctx.beginPath();
   for(let x=gx0; x<gx1; x+=gs){ ctx.moveTo(x, gy0); ctx.lineTo(x, gy1); }
   for(let y=gy0; y<gy1; y+=gs){ ctx.moveTo(gx0, y); ctx.lineTo(gx1, y); }
@@ -2308,8 +2323,7 @@ function draw(){
   // 🧭 سهم يشير للزعيم خارج الشاشة
   const boss = G.enemies.find(e=>e.boss);
   if(boss){
-    const bsx = boss.x + cx - W/2 + W/2 - camX + camX - cx + cx; // موضع الشاشة
-    const sx2 = boss.x + (W/2 - camX), sy2 = boss.y + (H/2 - camY);
+    const sx2 = (boss.x - camX)*ZOOM + W/2, sy2 = (boss.y - camY)*ZOOM + H/2;
     if(sx2 < -20 || sx2 > W+20 || sy2 < -20 || sy2 > H+20){
       const ccx = W/2, ccy = H/2;
       const a = Math.atan2(sy2-ccy, sx2-ccx);
