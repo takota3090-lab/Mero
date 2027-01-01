@@ -120,7 +120,7 @@
   .tab { background:#1a1f2e; color:#889; border:1px solid #333a50; border-radius:10px; padding:8px 16px; font-family:inherit;
     font-size:13px; cursor:pointer; font-weight:bold; }
   .tab.on { background:#2a2440; color:#d5c2ff; border-color:#7a5cff; }
-  #shopitems { display:flex; flex-direction:column; gap:8px; width:min(480px,94vw); max-height:52vh; overflow-y:auto; padding:4px; }
+  #shopitems { display:flex; flex-direction:column; gap:8px; width:min(480px,94vw); max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:4px 4px 12px; }
   .sitem { display:flex; align-items:center; gap:10px; background:#141824; border:1px solid #2c3247; border-radius:12px; padding:10px 12px; text-align:right; }
   .sitem .ico { font-size:28px; }
   .sitem .info { flex:1; }
@@ -172,8 +172,9 @@
       <div class="pass">✨ 12 مهارة استدعاء • سلاح العظام • 8 رفقاء</div>
     </div>
   </div>
-  <div style="margin-top:14px">
-    <button class="btn" id="shopbtn">🛒 المتجر</button>
+  <div style="margin-top:14px;display:flex;gap:10px;justify-content:center">
+    <button class="btn" id="startbtn" style="background:linear-gradient(180deg,#b48aff,#7a3eff); color:#fff; box-shadow:0 4px 20px rgba(150,90,255,.55); font-size:clamp(16px,4.5vw,21px); padding:14px 44px">⚔️ ابدأ المعركة</button>
+    <button class="btn ghost" id="shopbtn">🛒 المتجر</button>
   </div>
   <p class="menu-hint">🎯 موجات لا نهائية • ⭐ قوة خاصة كل 5 لفلات • 🔥❄️⚡ عنصر عند Lv5<br>المشي: يسار الشاشة • الاندفاعة: ⚡</p>
 </div>
@@ -238,28 +239,37 @@ function persist(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); }
 
 const SHOP = {
   pets: [
-    { id:'wolf',  ico:'🐺', name:'الذئب الليلي', desc:'يعض الأعداء. +10% ضرر لك وللمستدعيين', boost:{dmg:.10}, cost:150 },
-    { id:'ghost', ico:'👻', name:'الشبح الجامع', desc:'يجمع الجواهر عن بُعد. +15% خبرة', boost:{xp:.15}, cost:220 },
-    { id:'falcon',ico:'🦅', name:'صقر العاصفة', desc:'يطلق رذاذاً. +8% سرعة حركة', boost:{spd:.08}, cost:350 },
-    { id:'turtle',ico:'🐢', name:'درع السلحفاة', desc:'صندوق درع حي! +25 صحة قصوى ودرع دوري', boost:{hp:25}, cost:300 },
-    { id:'batpet',ico:'🦇', name:'خفاش الظلال', desc:'يمتص دماء الأعداء ويهيلك. +5% سرعة', boost:{spd:.05}, cost:380 },
-    { id:'owl',   ico:'🦉', name:'بومة الحكمة', desc:'تكشف نقاط الضعف. +12% ضربات حرجة', boost:{crit:.12}, cost:420 },
-    { id:'golem', ico:'🗿', name:'غولم الجيب', desc:'يلكم الأعداء بقبضة صخرية. +10% جذب', boost:{magnet:.10}, cost:480 },
-    { id:'phoenix',ico:'🔥',name:'الطائر الفينيقي', desc:'أسطوري! كل شيء +6% وتنهض مرة واحدة', boost:{all:.06}, cost:900 },
+    { id:'wolf',  ico:'🐺', name:'الذئب الليلي', desc:'يعض الأعداء. +10% ضرر لك وللمستدعيين', boost:{dmg:.10}, cost:420 },
+    { id:'ghost', ico:'👻', name:'الشبح الجامع', desc:'يجمع الجواهر عن بُعد. +15% خبرة', boost:{xp:.15}, cost:600 },
+    { id:'falcon',ico:'🦅', name:'صقر العاصفة', desc:'يطلق رذاذاً. +8% سرعة حركة', boost:{spd:.08}, cost:950 },
+    { id:'turtle',ico:'🐢', name:'درع السلحفاة', desc:'صندوق درع حي! +25 صحة قصوى ودرع دوري', boost:{hp:25}, cost:820 },
+    { id:'batpet',ico:'🦇', name:'خفاش الظلال', desc:'يمتص دماء الأعداء ويهيلك. +5% سرعة', boost:{spd:.05}, cost:1050 },
+    { id:'owl',   ico:'🦉', name:'بومة الحكمة', desc:'تكشف نقاط الضعف. +12% ضربات حرجة', boost:{crit:.12}, cost:1150 },
+    { id:'golem', ico:'🗿', name:'غولم الجيب', desc:'يلكم الأعداء بقبضة صخرية. +10% جذب', boost:{magnet:.10}, cost:1300 },
+    { id:'phoenix',ico:'🔥',name:'الطائر الفينيقي', desc:'أسطوري! كل شيء +6% وتنهض مرة واحدة', boost:{all:.06}, cost:2500 },
+    { id:'snake', ico:'🐍', name:'أفعى السموم', desc:'تلسع أقرب عدو بسم قاتل. +8% ضرر', boost:{dmg:.08}, cost:1500 },
+    { id:'rat',   ico:'🐀', name:'جرذ القبور', desc:'يجثث عن الجواهر المنسية. +10% خبرة', boost:{xp:.10}, cost:1400 },
+    { id:'imp',   ico:'😈', name:'الشيطان الصغير', desc:'يرمي كرات نار. +6% ضرر +6% حركة', boost:{dmg:.06, spd:.06}, cost:2200 },
+    { id:'fairy', ico:'🧚', name:'الجنّية المضيئة', desc:'تهيلك تدريجياً كل ثانية', boost:{regen:1.2}, cost:2600 },
   ],
   skins: [
-    { id:'default', ico:'🔵', name:'الكلاسيكي', cost:0,  body:'#4d9fff', glow:'#78c8ff' },
-    { id:'gold',    ico:'🟡', name:'الذهبي',    cost:400, body:'#ffd76a', glow:'#ffb84d' },
-    { id:'frost',   ico:'🩵', name:'الصقيع',    cost:400, body:'#9edcff', glow:'#4dc3ff' },
-    { id:'void',    ico:'🟣', name:'الفراغ',    cost:600, body:'#b48aff', glow:'#7a3eff' },
-    { id:'crimson', ico:'🔴', name:'القرمزي',   cost:600, body:'#ff5e6e', glow:'#ff2d55' },
+    { id:'default', ico:'🔵', name:'الكلاسيكي', cost:0,    body:'#4d9fff', glow:'#78c8ff',  perk:'البداية المتواضعة' },
+    { id:'gold',    ico:'🟡', name:'الذهبي',    cost:1100, body:'#ffd76a', glow:'#ffb84d',  perk:'+15% أرواح إضافية من كل جولة' },
+    { id:'frost',   ico:'🩵', name:'الصقيع',    cost:1200, body:'#9edcff', glow:'#4dc3ff',  perk:'ضرباتك تبطئ الأعداء 12%' },
+    { id:'void',    ico:'🟣', name:'الفراغ',    cost:1500, body:'#b48aff', glow:'#7a3eff',  perk:'+10% ضرر الظلام' },
+    { id:'crimson', ico:'🔴', name:'القرمزي',   cost:1500, body:'#ff5e6e', glow:'#ff2d55',  perk:'+15% سرعة هجوم السلاح' },
+    { id:'toxic',   ico:'🟢', name:'السمّي',    cost:1800, body:'#7aff9e', glow:'#2dff7a',  perk:'قتلاتك قد تسمم الأعداء القريبين' },
+    { id:'shadow',  ico:'⚫', name:'الظل',      cost:2000, body:'#3a3a4e', glow:'#8a8ab8',  perk:'+20% نطاق الجذب' },
+    { id:'blood',   ico:'🩸', name:'الدموي',    cost:2200, body:'#c9263a', glow:'#ff6a5e',  perk:'امتصاص 4% من كل ضرر تسببه كصحة' },
+    { id:'holy',    ico:'✨', name:'المقدس',    cost:2800, body:'#fff3c9', glow:'#ffe97a',  perk:'+20 صحة قصوى وشفاء 1hp/ث' },
+    { id:'demon',   ico:'😈', name:'الشيطاني',  cost:3500, body:'#7a1030', glow:'#ff2d78',  perk:'+20% ضرر لكن -10% صحة قصوى' },
   ],
   ups: [
-    { id:'hp',     ico:'❤️', name:'الحياة الدائمة',   desc:'+12 صحة قصوى للأبد',      cost:80,  mul:1.5 },
-    { id:'dmg',    ico:'⚔️', name:'القوة الدائمة',    desc:'+6% ضرر للأبد',           cost:100, mul:1.6 },
-    { id:'speed',  ico:'👟', name:'السرعة الدائمة',   desc:'+4% سرعة للأبد',          cost:100, mul:1.6 },
-    { id:'magnet', ico:'🧲', name:'المغناطيس الدائم', desc:'+12% نطاق جذب للأبد',     cost:90,  mul:1.5 },
-    { id:'xp',     ico:'✨', name:'الحكمة الدائمة',   desc:'+8% خبرة للأبد',          cost:120, mul:1.7 },
+    { id:'hp',     ico:'❤️', name:'الحياة الدائمة',   desc:'+12 صحة قصوى للأبد',      cost:220, mul:1.6 },
+    { id:'dmg',    ico:'⚔️', name:'القوة الدائمة',    desc:'+6% ضرر للأبد',           cost:280, mul:1.7 },
+    { id:'speed',  ico:'👟', name:'السرعة الدائمة',   desc:'+4% سرعة للأبد',          cost:260, mul:1.7 },
+    { id:'magnet', ico:'🧲', name:'المغناطيس الدائم', desc:'+12% نطاق جذب للأبد',     cost:240, mul:1.6 },
+    { id:'xp',     ico:'✨', name:'الحكمة الدائمة',   desc:'+8% خبرة للأبد',          cost:320, mul:1.8 },
   ]
 };
 const upCost = u => Math.round(u.cost * Math.pow(u.mul, SAVE.ups[u.id]||0));
@@ -309,7 +319,7 @@ function renderShop(){
   } else if(shopTab === 'skins'){
     SHOP.skins.forEach(s=>{
       const owned = !!SAVE.skins[s.id], eq = SAVE.skin===s.id;
-      mk(s.ico, s.name, owned ? (eq?'مُجهز حالياً':'مملوك — اضغط للتجهيز') : 'سكن مميز يغيّر مظهرك بالكامل',
+      mk(s.ico, s.name, (s.perk ? '✦ ' + s.perk + ' — ' : '') + (owned ? (eq?'مُجهز حالياً':'مملوك — اضغط للتجهيز') : 'سكن مميز يغيّر مظهرك بالكامل'),
         eq ? btn('✓ مُجهز', 'equipped', ()=>{}, true)
         : owned ? btn('تجهيز', '', ()=>{ SAVE.skin=s.id; persist(); renderShop(); })
         : btn(s.cost+' 🔮', '', ()=>{ if(SAVE.souls>=s.cost){ SAVE.souls-=s.cost; SAVE.skins[s.id]=true; SAVE.skin=s.id; persist(); renderShop(); } }));
@@ -345,7 +355,7 @@ const WEAPONS = {
              desc:'سهام خارقة للدروع بسرعة عالية' },
 };
 function wpnDmg(){ return WEAPONS[G.clsId].dmg * (1 + 0.30*(G.wpn.lvl-1)); }
-function wpnRate(){ return WEAPONS[G.clsId].rate * (1 + 0.12*(G.wpn.lvl-1)); }
+function wpnRate(){ return WEAPONS[G.clsId].rate * (1 + 0.12*(G.wpn.lvl-1)) * (G.wpn.rateBoost||1); }
 
 // ================= المراحل العشر (20 دقيقة لكل مرحلة) =================
 const STAGES = [
@@ -546,8 +556,20 @@ function newGame(clsId, stageId){
     if(b.magnet) pl.magnet *= 1+b.magnet;
     if(b.hp){ pl.maxhp += b.hp; pl.hp = pl.maxhp; }
     if(b.all){ pl.dmgMul *= 1+b.all; pl.speed *= 1+b.all; pl.xpMul *= 1+b.all; pl.maxhp = Math.round(pl.maxhp*(1+b.all)); pl.hp = pl.maxhp; pl.crit += b.all/2; }
+    if(b.regen) pl.regen = (pl.regen||0) + b.regen;
   }
   G.phoenixUp = !!SAVE.pets.phoenix;
+  // 🎨 ميزات السكنات الفريدة
+  const sk = SAVE.skin;
+  if(sk === 'void') G.player.dmgMul *= 1.10;
+  if(sk === 'crimson') G.wpn.rateBoost = 1.15;
+  if(sk === 'shadow') G.player.magnet *= 1.20;
+  if(sk === 'holy'){ G.player.maxhp += 20; G.player.hp = G.player.maxhp; G.player.regen = (G.player.regen||0) + 1; }
+  if(sk === 'demon'){ G.player.dmgMul *= 1.20; G.player.maxhp = Math.round(G.player.maxhp*0.9); G.player.hp = Math.min(G.player.hp, G.player.maxhp); }
+  G.soulBonus = (sk === 'gold') ? 1.15 : 1;
+  G.frostSkin = (sk === 'frost');
+  G.toxicSkin = (sk === 'toxic');
+  G.bloodSkin = (sk === 'blood') ? 0.04 : 0;
 }
 function makePets(){
   const arr = [];
@@ -559,6 +581,10 @@ function makePets(){
   if(SAVE.pets.owl)   arr.push({ id:'owl', x:22, y:28, cd:0, wob:rand(0,6) });
   if(SAVE.pets.golem) arr.push({ id:'golem', x:-22, y:28, cd:0, wob:rand(0,6) });
   if(SAVE.pets.phoenix)arr.push({ id:'phoenix', x:0, y:-40, cd:0, wob:rand(0,6) });
+  if(SAVE.pets.snake) arr.push({ id:'snake', x:36, y:0, cd:0, wob:rand(0,6) });
+  if(SAVE.pets.rat)   arr.push({ id:'rat', x:-36, y:0, cd:0, wob:rand(0,6) });
+  if(SAVE.pets.imp)   arr.push({ id:'imp', x:0, y:36, cd:0, wob:rand(0,6) });
+  if(SAVE.pets.fairy) arr.push({ id:'fairy', x:0, y:-36, cd:0, wob:rand(0,6) });
   return arr;
 }
 function genObstacles(){
@@ -582,6 +608,8 @@ function dealDamage(e, raw, skill, knock=0, noChain=false){
   let dmg = raw * p.dmgMul * rand(0.9,1.1);
   if(G.buffDmg) dmg *= G.buffDmg;
   if(G.streak >= 10) dmg *= 1 + Math.min(0.25, (G.streak-10)*0.012);
+  if(G.frostSkin){ e.slowT = Math.max(e.slowT||0, 1); e.slowF = Math.max(e.slowF||0, 0.12); }
+  if(G.bloodSkin) p.hp = Math.min(p.maxhp, p.hp + dmg*G.bloodSkin);
   const element = skill && skill.element;
   if(element === 'fire') dmg *= 1.45;
   if(element === 'bolt') dmg *= 1.20;
@@ -729,7 +757,6 @@ const ETYPES = [
 ];
 const NEWETYPES = [
   { r:14, hp:32, spd:84, dmg:14, xp:2, color:'#ff943e', exploder:true, minWave:2 },  // متفجر
-  { r:13, hp:46, spd:54, dmg:6,  xp:3, color:'#5ee0d2', healer:true,  minWave:3 },  // معالج
   { r:11, hp:22, spd:92, dmg:4,  xp:5, color:'#ffe14d', coward:true,  minWave:2 },  // جبان
   { r:12, hp:26, spd:98, dmg:9,  xp:2, color:'#c9d2ff', fly:true,     minWave:4 },  // طائر
 ];
@@ -1524,6 +1551,43 @@ function updatePets(dt){
           G.bullets.push({x:pet.x,y:pet.y,vx:Math.cos(aa)*400,vy:Math.sin(aa)*400,r:3,dmg:16*mul,pierce:1,life:1.2,hit:[],skill:null,color:'#ffd76a'});
         }
       }
+    } else if(pet.id === 'snake'){
+      pet.cd -= dt;
+      if(pet.cd <= 0){
+        const te = nearestEnemy(pet.x, pet.y, 160);
+        if(te){
+          const sm = Math.max(0.3, Math.min(1, (160 - Math.hypot(te.x-pet.x, te.y-pet.y)) / 110));
+          dealDamage(te, 12*mul*sm, pet, 0);
+          te.burnT = 2; te.burnDps = 8*mul; te.burnFrom = pet;
+          G.parts.push({ x:(pet.x+te.x)/2, y:(pet.y+te.y)/2, ang:Math.atan2(te.y-pet.y, te.x-pet.x), r:24, life:.12, max:.12, color:'#7cff5e', swing:true });
+          pet.cd = 1.1;
+        }
+      }
+    } else if(pet.id === 'rat'){
+      pet.cd -= dt;
+      if(pet.cd <= 0){
+        pet.cd = 0.9;
+        let g = null, gd = 260;
+        for(const gx of G.gems){ const gd2 = Math.hypot(gx.x-p.x, gx.y-p.y); if(gd2 < gd){ gd = gd2; g = gx; } }
+        if(g){ g.x += (p.x - g.x) * 0.14; g.y += (p.y - g.y) * 0.14; }
+      }
+    } else if(pet.id === 'imp'){
+      pet.cd -= dt;
+      if(pet.cd <= 0){
+        const te = nearestEnemy(pet.x, pet.y, 300);
+        if(te){
+          const ia = Math.atan2(te.y-pet.y, te.x-pet.x);
+          G.bullets.push({ x:pet.x, y:pet.y, vx:Math.cos(ia)*430, vy:Math.sin(ia)*430, dmg:18*mul, pierce:0, r:6, life:1.1, max:1.1, color:'#ff6a3e', hit:[], skill:{ element:'fire' } });
+          G.parts.push({ x:pet.x, y:pet.y, r:9, life:.1, max:.1, color:'#ff6a3e' });
+          pet.cd = 1.6;
+        }
+      }
+    } else if(pet.id === 'fairy'){
+      pet.cd -= dt;
+      if(pet.cd <= 0){
+        pet.cd = 1;
+        if(p.hp < p.maxhp){ p.hp = Math.min(p.maxhp, p.hp + 2); G.parts.push({ x:p.x+rand(-10,10), y:p.y+rand(-10,10), r:6, life:.3, max:.3, color:'#ffd166' }); }
+      }
     } else if(pet.id === 'phoenix'){
       pet.cd -= dt;
       if(pet.cd <= 0){
@@ -1874,6 +1938,10 @@ function update(dt){
           for(const o of G.enemies) if(o.hp>0 && Math.hypot(o.x-e.x,o.y-e.y) < nb.radius + o.r) dealDamage(o, nb.dmg, G.skills.necroticBurst, 8);
         }
       }
+      if(G.toxicSkin){
+        for(const o of G.enemies) if(o.hp>0 && Math.hypot(o.x-e.x,o.y-e.y) < 90 + o.r){
+          o.burnT = Math.max(o.burnT||0, 2); o.burnDps = Math.max(o.burnDps||0, 10); }
+      }
       if(hasSkill('bloodShield')){
         const bs = getStats('bloodShield');
         p.shield = Math.min(bs.max, (p.shield||0) + bs.shield);
@@ -1965,6 +2033,7 @@ function update(dt){
       burst(c.x, c.y, '#8affc9', 5);
     } }
   if(G.streakT > 0){ G.streakT -= dt; if(G.streakT <= 0) G.streak = 0; }
+  if(p.regen) p.hp = Math.min(p.maxhp, p.hp + p.regen*dt);
   // 🏚️ مذبح الأرواح
   G.shrineT -= dt;
   if(!G.shrine && G.shrineT <= 0){
@@ -2713,7 +2782,7 @@ function victory(){
 }
 function gameOver(){
   running = false;
-  const earned = G.kills + G.wave*15;
+  const earned = Math.round((G.kills + G.wave*15) * (G.soulBonus||1));
   SAVE.souls += earned;
   if(G.wave > (SAVE.bestWave||0)) SAVE.bestWave = G.wave;
   if(G.kills > (SAVE.bestKills||0)) SAVE.bestKills = G.kills;
@@ -2730,6 +2799,7 @@ function gameOver(){
 document.querySelectorAll('.class-card').forEach(c=>{
   c.onclick = ()=> startGame(c.dataset.class, menuStage);
 });
+$('startbtn').onclick = ()=> startGame('necro', 1);
 $('retrybtn').onclick = ()=> startGame(G.clsId, G.stageId);
 $('menubtn').onclick = ()=>{ $('gameover').style.display='none'; $('menu').style.display='flex'; renderShop(); renderStages(); };
 renderShop(); renderStages();
