@@ -384,6 +384,22 @@
   @media (pointer:coarse) {
     #pausebtn, #statsbtn { min-width:36px; min-height:36px; font-size:14px !important; }
   }
+
+  /* ---------- Mobile scroll & overflow fixes ---------- */
+  /* المشكلة الجذرية: justify-content:center يقص أعلى المحتوى الطويل ويمنع الوصول إليه */
+  @media (max-width:600px){
+    .overlay { justify-content:flex-start; }
+    #hudtext { flex-wrap:wrap; row-gap:3px; }
+    .card { width:min(164px,46vw); }
+  }
+  @media (max-height:700px){
+    .overlay { justify-content:flex-start; }
+  }
+  #shopitems { overscroll-behavior:contain; }
+  #bossbar { max-width:88vw; }
+  #bosstext { display:inline-block; max-width:88vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #stats, #godmg { max-width:92vw; }
+  .sitem .info h4 { max-width:52vw; }
 </style>
 </head>
 <body>
