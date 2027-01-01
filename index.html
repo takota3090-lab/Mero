@@ -385,6 +385,47 @@ const SKILLS = {
     stats:l=>({ shield:15+9*(l-1), interval:Math.max(6,13-0.4*(l-1)) }) },
   soulHarvest: { ico:'⚱️', cls:'necro', name:'حصاد الأرواح', desc:'ينهي الأعداء الضعفاء ويشفيك',
     stats:l=>({ thresh:0.12+0.02*(l-1), radius:320+15*(l-1), heal:8+3*(l-1), interval:Math.max(2.5,5-0.2*(l-1)) }) },
+  // ============ 20 مهارة جديدة ============
+  soulFlame: { ico:'🔥', cls:'necro', name:'لهب الأرواح', desc:'كرات نارية تدور حولك وتحرق من يلمسها',
+    stats:l=>({ count:2+l, dmg:12+5*(l-1), radius:85+6*(l-1), rot:1.5+0.12*l }) },
+  boneSpikes: { ico:'🦴', cls:'necro', name:'أشواك العظام', desc:'أشواك عظمية تنبت تحت أقرب الأعداء',
+    stats:l=>({ dmg:22+9*(l-1), count:1+Math.floor(l/2), interval:Math.max(1.2,2.8-0.14*(l-1)), radius:85 }) },
+  graveChains: { ico:'⛓️', cls:'necro', name:'سلاسل القبر', desc:'تقيّد الأعداء القريبين فتبطئهم وتجرحهم',
+    stats:l=>({ dps:9+4*(l-1), radius:200+14*(l-1), slow:0.45 }) },
+  pestilence: { ico:'☠️', cls:'necro', name:'الطاعون', desc:'سحابة سامة تستقر على أقرب عدو وتسممه',
+    stats:l=>({ dps:16+7*(l-1), radius:100+8*(l-1), interval:Math.max(2,3.6-0.15*(l-1)) }) },
+  boneRain: { ico:'🌧️', cls:'necro', name:'مطر العظام', desc:'عظام حادة تنهال من السماء على رؤوس الأعداء',
+    stats:l=>({ dmg:17+7*(l-1), count:4+l, interval:Math.max(2.2,4.2-0.18*(l-1)), radius:280 }) },
+  soulLance: { ico:'💫', cls:'necro', name:'رمح الروح', desc:'رمح طاقي يخترق صفوف الأعداء دون توقف',
+    stats:l=>({ dmg:26+10*(l-1), interval:Math.max(1.4,2.6-0.12*(l-1)) }) },
+  deathGrip: { ico:'🧲', cls:'necro', name:'قبضة الموت', desc:'تشد الأعداء نحوك ليستقبلوا مصيرهم',
+    stats:l=>({ dmg:10+4*(l-1), radius:260+16*(l-1), interval:Math.max(3,5-0.2*(l-1)) }) },
+  soulWell: { ico:'🕳️', cls:'necro', name:'بئر الأرواح', desc:'حفرة تستنزف حياة كل من يقترب منها',
+    stats:l=>({ dps:20+8*(l-1), radius:125+10*(l-1), interval:Math.max(4,6.5-0.25*(l-1)) }) },
+  hauntingGhost: { ico:'👻', cls:'necro', name:'الشبح المخيف', desc:'موجة رعب تدفع الأعداء مذعورين للفرار',
+    stats:l=>({ dmg:8+4*(l-1), radius:220+15*(l-1), knock:170, interval:Math.max(4,6-0.2*(l-1)) }) },
+  boneWall: { ico:'🧱', cls:'necro', name:'جدار العظام', desc:'موجة عظمية دائرية تصدم وتدفع الداخلون',
+    stats:l=>({ dmg:28+11*(l-1), radius:155+11*(l-1), knock:70, interval:Math.max(3.5,5.5-0.2*(l-1)) }) },
+  cursedGround: { ico:'🩸', cls:'necro', name:'الأرض الملعونة', desc:'بقعة ملعونة تذوي من يقف عليها',
+    stats:l=>({ dps:13+6*(l-1), radius:115+10*(l-1), interval:Math.max(3,5.2-0.2*(l-1)) }) },
+  soulSwap: { ico:'🌀', cls:'necro', name:'التوهج الروحي', desc:'ومضة روحية تضرب أقرب عدو بضررة مركّز',
+    stats:l=>({ dmg:32+13*(l-1), interval:Math.max(2.5,4.5-0.18*(l-1)) }) },
+  necroticBurst: { ico:'💥', cls:'necro', name:'الانفجار النخري', desc:'الأعداء المقتولون قد ينفجرون ويجرحون من حولهم',
+    stats:l=>({ chance:0.18+0.02*(l-1), dmg:20+9*(l-1), radius:105+9*(l-1) }) },
+  graveBolt: { ico:'⚡', cls:'necro', name:'صواعق القبور', desc:'أعمدة برق تضرب ثلاثة أعداء عشوائياً',
+    stats:l=>({ dmg:22+9*(l-1), count:3, interval:Math.max(1.8,3.4-0.15*(l-1)) }) },
+  bloodShield: { ico:'🛡️', cls:'necro', name:'درع الدم', desc:'كل قتلة تمنحك درعاً متراكماً يمتص الضربات',
+    stats:l=>({ shield:2+l, max:40+12*l }) },
+  giantSkeleton: { ico:'🦴', cls:'necro', name:'الهيكل العملاق', desc:'عملاق عظمي يدك الأرض بقبضتين مدمرتين',
+    stats:l=>({ count:1, dmg:36+13*(l-1), slamR:100+8*(l-1), rate:0.8, spd:140 }) },
+  soulTorrent: { ico:'🌪️', cls:'necro', name:'عاصفة الأرواح', desc:'دوامة أرواح تلتهم كل من يدخل نطاقها',
+    stats:l=>({ dps:18+7*(l-1), radius:135+10*(l-1), rot:2.2 }) },
+  deathSentence: { ico:'⚖️', cls:'necro', name:'حكم الإعدام', desc:'تنهي فوراً الأعداء الضعفاء القريبين منك',
+    stats:l=>({ thresh:0.10+0.02*(l-1), radius:270+16*(l-1), interval:Math.max(2.5,4.5-0.18*(l-1)) }) },
+  lichAura: { ico:'🔮', cls:'necro', name:'هالة الليتش', desc:'هالة تعفن تذوي الأعداء القريبين ببطء وبطء',
+    stats:l=>({ dps:11+5*(l-1), radius:180+12*(l-1) }) },
+  soulMeteor: { ico:'☄️', cls:'necro', name:'شهب الأرواح', desc:'شهب روحية تسقط على أضخم الأعداء',
+    stats:l=>({ dmg:32+13*(l-1), count:1+Math.floor(l/4), interval:Math.max(2.5,4.8-0.2*(l-1)) }) },
   // ============ ⚔️ المحارب ============
   bladeDance: { ico:'🌀', cls:'warrior', name:'رقصة السيوف', desc:'شفرات فولاذية تدور حولك',
     stats:l=>({ count:l, dmg:12+5*(l-1), radius:60+6*(l-1), rot:2.6+0.3*(l-1) }) },
@@ -459,18 +500,12 @@ function getStats(id){
   const s = G.skills[id];
   const base = SKILLS[id].stats(s.lvl);
   const cfg = Object.assign({}, base);
-  const sg = s.surge || 0;
   const l = s.lvl;
-  if(cfg.dmg !== undefined) cfg.dmg *= 1 + 0.12*(l-1);
-  if(cfg.dps !== undefined) cfg.dps *= 1 + 0.12*(l-1);
-  if(cfg.rate !== undefined) cfg.rate *= 1 + 0.06*(l-1);
-  if(cfg.shield !== undefined) cfg.shield *= 1 + 0.10*(l-1);
-  if(sg > 0){
-    if(cfg.dmg !== undefined) cfg.dmg *= Math.pow(1.3, sg);
-    if(cfg.count !== undefined) cfg.count += sg;
-    if(cfg.rate !== undefined) cfg.rate *= Math.pow(1.12, sg);
-    if(cfg.dps !== undefined) cfg.dps *= Math.pow(1.3, sg);
-  }
+  if(cfg.dmg !== undefined) cfg.dmg *= 1 + 0.14*(l-1);
+  if(cfg.dps !== undefined) cfg.dps *= 1 + 0.14*(l-1);
+  if(cfg.rate !== undefined) cfg.rate *= 1 + 0.07*(l-1);
+  if(cfg.shield !== undefined) cfg.shield *= 1 + 0.12*(l-1);
+  if(cfg.count !== undefined && l > 1) cfg.count += Math.floor((l-1)/3);
   return cfg;
 }
 function hasSkill(id){ const s = G.skills[id]; return s && s.lvl > 0; }
@@ -628,17 +663,15 @@ function showLevelUp(){
       if(st.shield !== undefined) sp.push(`درع ${st.shield|0}`);
       if(st.radius !== undefined) sp.push(`نطاق ${st.radius|0}`);
       const isElem = nx === 5 && !(s && s.element);
-      const isSurge = nx % 5 === 0 && !isElem;
       d.innerHTML = `<div class="ico">${sk.ico}</div><h3>${sk.name}</h3>
         <p>${sk.desc}</p>
         <div class="stats">${sp.join(' • ')}</div>
-        ${isElem ? '<div class="special">⭐ Lv5: اختر عنصراً!</div>' : isSurge ? '<div class="special">⭐ قوة خاصة عند هذا المستوى!</div>' : ''}
+        ${isElem ? '<div class="special">⭐ Lv5: اختر عنصراً!</div>' : ''}
         <div class="lvl">Lv ${cur} → ${nx}</div>`;
       d.onclick = ()=>{
         const sk2 = G.skills[u.id] || (G.skills[u.id] = {lvl:0, element:null, surge:0});
         sk2.lvl++;
         if(sk2.lvl === 5 && !sk2.element) showElementChoice(u.id);
-        else if(sk2.lvl % 5 === 0){ sk2.surge = (sk2.surge||0)+1; bigMsg('⭐ ' + sk.name + ' — قوة خاصة!'); closeLevelUp(); }
         else closeLevelUp();
       };
     } else if(u.kind === 'weapon'){
@@ -684,16 +717,15 @@ function closeLevelUp(){ $('levelup').style.display='none'; pause=false; }
 function levelUp(){
   const p = G.player;
   p.lvl++; p.xp = 0; p.xpn = Math.ceil((5 + p.lvl*3) / p.xpMul);
-  for(const g of G.gems) g.vac = true; // ⚡ مكنسة الترقية
   pause = true; showLevelUp();
 }
 
 // ================= ENEMIES =================
 const ETYPES = [
-  { r:13, hp:20,  spd:64,  dmg:8,  xp:1, color:'#7ed957' },
-  { r:17, hp:52,  spd:43,  dmg:14, xp:2, color:'#c17aff' },
-  { r:11, hp:15,  spd:100, dmg:6,  xp:1, color:'#ffd23e' },
-  { r:15, hp:38,  spd:60,  dmg:10, xp:2, color:'#ff6a5e' },
+  { r:13, hp:34,  spd:66,  dmg:11, xp:1, color:'#7ed957' },
+  { r:17, hp:88,  spd:45,  dmg:19, xp:2, color:'#c17aff' },
+  { r:11, hp:25,  spd:104, dmg:9,  xp:1, color:'#ffd23e' },
+  { r:15, hp:64,  spd:62,  dmg:14, xp:2, color:'#ff6a5e' },
 ];
 const NEWETYPES = [
   { r:14, hp:32, spd:84, dmg:14, xp:2, color:'#ff943e', exploder:true, minWave:2 },  // متفجر
@@ -709,7 +741,7 @@ function spawnEnemy(){
   if(G.special === 'swarm'){ t = ETYPES[2]; }
   else if(avail.length && Math.random() < 0.3){ t = avail[Math.floor(Math.random()*avail.length)]; flags = t; }
   else { const n = Math.min(4, 1+Math.floor(w/2)); t = ETYPES[Math.floor(Math.random()*n)]; }
-  let hpMul = (1+(w-1)*0.30)*G.stageCfg.mods.hp, dmgMul = (1+(w-1)*0.17)*G.stageCfg.mods.dmg,
+  let hpMul = (1+(w-1)*0.52)*G.stageCfg.mods.hp, dmgMul = (1+(w-1)*0.30)*G.stageCfg.mods.dmg,
       xp = t.xp, color = t.color, r = t.r;
   let elite = false;
   if(G.special !== 'elite' && Math.random() < 0.045){ elite = true; hpMul *= 3.2; dmgMul *= 1.5; xp *= 4; r *= 1.4; }
@@ -868,7 +900,7 @@ function runSkills(dt){
     if(s.lvl <= 0) continue;
     const cfg = getStats(id);
     switch(id){
-      case 'skeletons': case 'golem': case 'archers': case 'petWolf':
+      case 'skeletons': case 'golem': case 'archers': case 'petWolf': case 'giantSkeleton':
         maintainMinions(id, cfg); break;
       case 'wraith': {
         st.wraith = (st.wraith||0) + dt*1.6;
@@ -1034,6 +1066,197 @@ function runSkills(dt){
           }
         }
         break; }
+      // ============ المهارات العشرون الجديدة ============
+      case 'soulFlame': {
+        st.flame = (st.flame||0) + cfg.rot*dt;
+        for(let i=0;i<cfg.count;i++){ const a = st.flame + i*(TAU/cfg.count);
+          const fx = p.x+Math.cos(a)*cfg.radius, fy = p.y+Math.sin(a)*cfg.radius;
+          if(Math.random()<dt*20) G.parts.push({x:fx,y:fy,vx:rand(-15,15),vy:rand(-35,-10),life:.3,max:.3,color:'#ff8a3e',r:3});
+          for(const e of G.enemies){ if(e.hp<=0) continue;
+            if(G.t - e.orbHit > 0.45 && Math.hypot(e.x-fx,e.y-fy) < e.r+11){
+              e.orbHit = G.t; dealDamage(e, cfg.dmg, s, 6);
+              e.burnT = Math.max(e.burnT||0, 1); e.burnDps = Math.max(e.burnDps||0, cfg.dmg*0.15); } } }
+        break; }
+      case 'boneSpikes': {
+        st.spikes = (st.spikes||0) - dt;
+        if(st.spikes <= 0){
+          const ts = allNearest(p.x, p.y, 420);
+          if(ts.length){ st.spikes = cfg.interval;
+            for(let i=0;i<Math.min(cfg.count, ts.length);i++){ const t = ts[i];
+              G.parts.push({x:t.x,y:t.y,ring:true,r:cfg.radius,life:.3,max:.3,color:'#e8e4d2'});
+              burst(t.x, t.y, '#e8e4d2', 7);
+              for(const e of G.enemies) if(e.hp>0 && Math.hypot(e.x-t.x,e.y-t.y) < cfg.radius + e.r){
+                dealDamage(e, cfg.dmg, s, 5);
+                e.stunT = Math.max(e.stunT||0, 0.4); } } }
+          else st.spikes = 0.5;
+        }
+        break; }
+      case 'graveChains': {
+        if(Math.random()<dt*8) G.parts.push({x:p.x+rand(-1,1)*cfg.radius*0.7, y:p.y+rand(-1,1)*cfg.radius*0.7,
+          vx:0, vy:0, life:.4, max:.4, color:'#8a9ab8', r:2});
+        for(const e of G.enemies){ if(e.hp<=0) continue;
+          if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){
+            e.hp -= cfg.dps*dt; e.hitT = 0.06;
+            e.slowT = Math.max(e.slowT||0, 0.25); e.slowF = Math.max(e.slowF||0, cfg.slow); } }
+        break; }
+      case 'pestilence': {
+        st.pest = (st.pest||0) - dt;
+        if(st.pest <= 0){
+          const t = nearestEnemy(p.x, p.y, 460);
+          if(t){ st.pest = cfg.interval;
+            G.traps.push({x:t.x, y:t.y, r:cfg.radius, dps:cfg.dps, life:3.5, slow:0.25, color:'#7e5aa8'});
+            burst(t.x, t.y, '#7e5aa8', 8); }
+          else st.pest = 0.5;
+        }
+        break; }
+      case 'boneRain': {
+        st.brain = (st.brain||0) - dt;
+        if(st.brain <= 0){
+          const ts = allNearest(p.x, p.y, cfg.radius+120);
+          if(ts.length){ st.brain = cfg.interval;
+            for(let i=0;i<cfg.count;i++){ const t = ts[Math.floor(Math.random()*ts.length)];
+              G.parts.push({x:t.x+rand(-40,40), y:t.y-170, arrowFall:true, ty:t.y+rand(-20,20),
+                life:.55+i*0.04, max:.55+i*0.04, color:'#e8e4d2', dmg:cfg.dmg}); } }
+          else st.brain = 0.5;
+        }
+        break; }
+      case 'soulLance': {
+        st.lance = (st.lance||0) - dt;
+        if(st.lance <= 0){
+          const t = nearestEnemy(p.x, p.y, 560);
+          if(t){ st.lance = cfg.interval;
+            const a = Math.atan2(t.y-p.y, t.x-p.x);
+            G.bullets.push({x:p.x, y:p.y, vx:Math.cos(a)*620, vy:Math.sin(a)*620, r:6,
+              dmg:cfg.dmg, pierce:99, life:1.1, hit:[], skill:s, color:'#b48aff', glow:'#b48aff'}); }
+          else st.lance = 0.3;
+        }
+        break; }
+      case 'deathGrip': {
+        st.grip = (st.grip||0) - dt;
+        if(st.grip <= 0){
+          let any=false;
+          for(const e of G.enemies){ if(e.hp<=0 || e.boss) continue;
+            const d = Math.hypot(e.x-p.x, e.y-p.y);
+            if(d < cfg.radius + e.r && d > 30){ any=true;
+              const a = Math.atan2(p.y-e.y, p.x-e.x);
+              e.x += Math.cos(a)*130*dt*10; e.y += Math.sin(a)*130*dt*10;
+              e.hp -= cfg.dmg*dt*3; e.hitT = 0.06; } }
+          if(any && Math.random()<dt*12) G.parts.push({x:p.x+rand(-60,60), y:p.y+rand(-60,60), vx:0, vy:-40, life:.35, max:.35, color:'#b48aff', r:2.5});
+          if(!any) st.grip = 0.4; else st.grip = cfg.interval;
+        }
+        break; }
+      case 'soulWell': {
+        st.well = (st.well||0) - dt;
+        if(st.well <= 0){
+          const t = nearestEnemy(p.x, p.y, 480);
+          if(t){ st.well = cfg.interval;
+            G.traps.push({x:t.x, y:t.y, r:cfg.radius, dps:cfg.dps, life:4.5, slow:0.4, color:'#3a2a5a'});
+            G.parts.push({x:t.x, y:t.y, ring:true, r:cfg.radius, life:.5, max:.5, color:'#5a3a8a'}); }
+          else st.well = 0.5;
+        }
+        break; }
+      case 'hauntingGhost': {
+        st.haunt = (st.haunt||0) - dt;
+        if(st.haunt <= 0){
+          let any=false;
+          for(const e of G.enemies){ if(e.hp<=0) continue;
+            if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){ any=true;
+              dealDamage(e, cfg.dmg, s, cfg.knock); } }
+          if(any){ st.haunt = cfg.interval;
+            G.parts.push({x:p.x, y:p.y, ring:true, r:cfg.radius, life:.4, max:.4, color:'#c9d6ff'});
+            burst(p.x, p.y, '#c9d6ff', 10); }
+          else st.haunt = 0.5;
+        }
+        break; }
+      case 'boneWall': {
+        st.wall = (st.wall||0) - dt;
+        if(st.wall <= 0){
+          let any=false;
+          for(const e of G.enemies){ if(e.hp<=0) continue;
+            if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){ any=true;
+              dealDamage(e, cfg.dmg, s, cfg.knock); } }
+          if(any){ st.wall = cfg.interval;
+            G.parts.push({x:p.x, y:p.y, ring:true, r:cfg.radius, life:.35, max:.35, color:'#e8e4d2'});
+            G.shake = Math.min(8, G.shake+2); }
+          else st.wall = 0.5;
+        }
+        break; }
+      case 'cursedGround': {
+        st.curse = (st.curse||0) - dt;
+        if(st.curse <= 0){
+          const t = nearestEnemy(p.x, p.y, 440);
+          if(t){ st.curse = cfg.interval;
+            G.traps.push({x:t.x, y:t.y, r:cfg.radius, dps:cfg.dps, life:4, slow:0.2, color:'#8a2a3a'}); }
+          else st.curse = 0.5;
+        }
+        break; }
+      case 'soulSwap': {
+        st.swap = (st.swap||0) - dt;
+        if(st.swap <= 0){
+          const t = nearestEnemy(p.x, p.y, 480);
+          if(t){ st.swap = cfg.interval;
+            dealDamage(t, cfg.dmg, s, 20);
+            G.parts.push({x:t.x, y:t.y-20, x2:t.x, y2:t.y, life:.15, max:.15, color:'#ffffff', lightning:true});
+            G.parts.push({x:t.x, y:t.y, ring:true, r:80, life:.3, max:.3, color:'#b48aff'});
+            burst(t.x, t.y, '#b48aff', 10); }
+          else st.swap = 0.4;
+        }
+        break; }
+      case 'graveBolt': {
+        st.gbolt = (st.gbolt||0) - dt;
+        if(st.gbolt <= 0){
+          const alive = G.enemies.filter(e=>e.hp>0);
+          if(alive.length){ st.gbolt = cfg.interval;
+            for(let i=0;i<Math.min(cfg.count, alive.length);i++){
+              const t = alive[Math.floor(Math.random()*alive.length)];
+              G.parts.push({x:t.x+rand(-14,14), y:t.y-190, x2:t.x, y2:t.y, life:.16, max:.16, color:'#c9b8ff', lightning:true});
+              dealDamage(t, cfg.dmg, s, 5);
+              burst(t.x, t.y, '#c9b8ff', 5); } }
+          else st.gbolt = 0.5;
+        }
+        break; }
+      case 'soulTorrent': {
+        st.torrent = (st.torrent||0) + cfg.rot*dt;
+        if(Math.random()<dt*14){ const a = st.torrent*2;
+          G.parts.push({x:p.x+Math.cos(a)*cfg.radius*rand(.4,1), y:p.y+Math.sin(a)*cfg.radius*rand(.4,1),
+            vx:0, vy:0, life:.35, max:.35, color:'#8affc9', r:2.5}); }
+        for(const e of G.enemies){ if(e.hp<=0) continue;
+          if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){
+            e.hp -= cfg.dps*dt; e.hitT = 0.06;
+            e.slowT = Math.max(e.slowT||0, 0.2); e.slowF = Math.max(e.slowF||0, 0.2); } }
+        break; }
+      case 'deathSentence': {
+        st.sent = (st.sent||0) - dt;
+        if(st.sent <= 0){
+          let any=false;
+          for(const e of G.enemies){ if(e.hp<=0 || e.boss) continue;
+            if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r && e.hp/e.maxhp < cfg.thresh){ any=true;
+              dealDamage(e, 99999, s, 0); burst(e.x, e.y, '#ffd76a', 10); } }
+          if(any){ st.sent = cfg.interval; bigMsg('⚖️ حكم الإعدام!'); }
+          else st.sent = 0.4;
+        }
+        break; }
+      case 'lichAura': {
+        for(const e of G.enemies){ if(e.hp<=0) continue;
+          if(Math.hypot(e.x-p.x,e.y-p.y) < cfg.radius + e.r){
+            e.hp -= cfg.dps*dt; e.hitT = 0.05;
+            e.slowT = Math.max(e.slowT||0, 0.2); e.slowF = Math.max(e.slowF||0, 0.15); } }
+        if(Math.random()<dt*6) G.parts.push({x:p.x+rand(-1,1)*cfg.radius*0.8, y:p.y+rand(-1,1)*cfg.radius*0.8,
+          vx:0, vy:-25, life:.4, max:.4, color:'#7a5aa8', r:2});
+        break; }
+      case 'soulMeteor': {
+        st.meteor = (st.meteor||0) - dt;
+        if(st.meteor <= 0){
+          const alive = G.enemies.filter(e=>e.hp>0);
+          if(alive.length){ st.meteor = cfg.interval;
+            alive.sort((a,b)=>b.hp-a.hp);
+            for(let i=0;i<Math.min(cfg.count, alive.length);i++){ const t = alive[i];
+              G.parts.push({x:t.x, y:t.y-200, arrowFall:true, ty:t.y, life:.6+i*0.06, max:.6+i*0.06, color:'#b48aff', dmg:cfg.dmg});
+              G.parts.push({x:t.x, y:t.y, ring:true, r:90, life:.4, max:.4, color:'#b48aff'}); } }
+          else st.meteor = 0.5;
+        }
+        break; }
+
       case 'axes': {
         st.axes = (st.axes||0) - dt;
         if(st.axes <= 0){
@@ -1136,11 +1359,11 @@ function runSkills(dt){
 // ================= MINIONS =================
 function maintainMinions(id, cfg){
   const p = G.player;
-  const CAP = { skeletons:5, archers:5, bats:5, golem:3, petWolf:3 };
+  const CAP = { skeletons:5, archers:5, bats:5, golem:3, petWolf:3, giantSkeleton:1 };
   const max = Math.min(cfg.count, CAP[id] || 5);
   const have = G.minions.filter(m=>m.skillId===id && !m.temp).length;
   for(let i=have; i<max; i++){
-    const type = id==='golem' ? 'golem' : id==='archers' ? 'archer' : id==='petWolf' ? 'wolfpet' : id==='bats' ? 'bat' : 'warrior';
+    const type = id==='giantSkeleton' ? 'giant' : id==='golem' ? 'golem' : id==='archers' ? 'archer' : id==='petWolf' ? 'wolfpet' : id==='bats' ? 'bat' : 'warrior';
     G.minions.push({ type, skillId:id, x:p.x+rand(-30,30), y:p.y+rand(-30,30), atkCd:0, wob:rand(0,6) });
   }
 }
@@ -1172,7 +1395,7 @@ function updateMinions(dt){
           G.bullets.push({ x:m.x, y:m.y, vx:Math.cos(a)*380, vy:Math.sin(a)*380, r:4, dmg:cfg.dmg*mul,
             pierce:0, life:1.2, hit:[], skill:{element:el}, color:'#d8f0c0', arrow:true, noChain:true }); }
       } else followPlayer(m, cfg, dt);
-    } else if(m.type === 'golem'){
+    } else if(m.type === 'golem' || m.type === 'giant'){
       if(t){
         const d = Math.hypot(t.x-m.x, t.y-m.y);
         const reach = cfg.slamR + t.r - 10;
@@ -1643,6 +1866,18 @@ function update(dt){
       G.ult.charge = Math.min(G.ult.need, G.ult.charge + (e.boss?25:2));
       if(G.special==='golden') G.bonusSouls += 2;
       if(e.elite){ G.bonusSouls += 8; bigMsg('👑 قتلت نخبة! +8 أرواح'); }
+      if(hasSkill('necroticBurst')){
+        const nb = getStats('necroticBurst');
+        if(Math.random() < nb.chance){
+          G.parts.push({x:e.x,y:e.y,ring:true,r:nb.radius,life:.3,max:.3,color:'#b48aff'});
+          burst(e.x, e.y, '#b48aff', 8);
+          for(const o of G.enemies) if(o.hp>0 && Math.hypot(o.x-e.x,o.y-e.y) < nb.radius + o.r) dealDamage(o, nb.dmg, G.skills.necroticBurst, 8);
+        }
+      }
+      if(hasSkill('bloodShield')){
+        const bs = getStats('bloodShield');
+        p.shield = Math.min(bs.max, (p.shield||0) + bs.shield);
+      }
       if(G.corpses.length < 40) G.corpses.push({x:e.x, y:e.y, t:6, r:Math.max(10, e.r*0.9), rot:rand(0,TAU), boss:!!e.boss});
       G.streak = (G.streakT > 0) ? G.streak + 1 : 1;
       G.streakT = 2.5;
@@ -1709,8 +1944,6 @@ function update(dt){
     g.life = (g.life===undefined ? 10 : g.life) - dt;
     if(g.life <= 0){ G.gems.splice(i,1); continue; }
     const d = Math.hypot(g.x-p.x, g.y-p.y);
-    if(g.vac){ const a = Math.atan2(p.y-g.y, p.x-g.x);
-      g.x += Math.cos(a)*950*dt; g.y += Math.sin(a)*950*dt; }
     if(d < p.magnet*(G.buffMag||1)){ const a = Math.atan2(p.y-g.y, p.x-g.x); const sp = 260*(1 - d/(p.magnet*(G.buffMag||1))) + 100;
       g.x += Math.cos(a)*sp*dt; g.y += Math.sin(a)*sp*dt; }
     if(d < p.r + g.r + 4){
@@ -1852,7 +2085,28 @@ function draw(){
   for(const m of G.minions){
     ctx.save(); ctx.translate(m.x, m.y + Math.sin(G.t*5+m.wob)*1.5);
     if(m.temp) ctx.globalAlpha = Math.min(1, m.life/2);
-    if(m.type === 'golem'){
+    if(m.type === 'giant'){
+      // 🦴 الهيكل العملاق — ضخم بفأسين متقاطعين
+      ctx.shadowColor = '#e8e4d2'; ctx.shadowBlur = lowPerf?0:10;
+      ctx.fillStyle = '#ddd8c2';
+      ctx.beginPath(); ctx.arc(0, 6, 20, 0, TAU); ctx.fill(); // جسم ضخم
+      ctx.beginPath(); ctx.arc(0, -16, 14, 0, TAU); ctx.fill(); // جمجمة كبيرة
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#12151c';
+      ctx.beginPath(); ctx.arc(-5, -18, 4, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(5, -18, 4, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0,-12); ctx.lineTo(-2.5,-7); ctx.lineTo(2.5,-7); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(25,28,35,.4)'; ctx.lineWidth = 2;
+      for(let r=0;r<3;r++){ ctx.beginPath(); ctx.arc(0, 4+r*6, 16-r*3, 0.3, Math.PI-0.3); ctx.stroke(); }
+      for(const s of [-1,1]){ // فأسان
+        ctx.save(); ctx.rotate(s*0.5 + Math.sin(G.t*2+m.wob)*0.1);
+        ctx.strokeStyle = '#8a7a5a'; ctx.lineWidth = 4; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(s*14, 18); ctx.lineTo(s*26, -8); ctx.stroke();
+        ctx.fillStyle = '#d8dce8';
+        ctx.beginPath(); ctx.moveTo(s*26,-8); ctx.lineTo(s*34,-16); ctx.lineTo(s*36,-6); ctx.lineTo(s*28,-2); ctx.closePath(); ctx.fill();
+        ctx.restore(); ctx.lineCap='butt';
+      }
+    } else if(m.type === 'golem'){
       ctx.shadowColor = '#b8a684'; ctx.shadowBlur = 8;
       ctx.fillStyle = '#b8a684'; ctx.fillRect(-22,-22,44,44);
       ctx.shadowBlur = 0;
