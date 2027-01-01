@@ -137,13 +137,12 @@
 
 <!-- ======= MAIN MENU ======= -->
 <div class="overlay" id="menu">
-  <h1>⚔️ نجاة الموجات</h1>
-  <h2>أساطير الظلام</h2>
+  <h1>💀 نجاة الموجات</h1>
+  <h2>أساطير الظلام — النكرومانسر</h2>
   <div id="soulsbar">🔮 <span id="soulscount">0</span> روح</div>
-  <p>اختر بطلك — النكرومانسر الوحيد: 12 مهارة استدعاء بلا حد أقصى<br>
+  <p>النكرومانسر الوحيد: 12 مهارة استدعاء بلا حد أقصى<br>
   <span class="tag">⭐ قوة خاصة كل 5 لفلات</span><span class="tag">🔥❄️⚡ عنصر عند Lv5</span><span class="tag">🛒 متجر دائم</span></p>
-  <div id="stagerow"></div>
-  <p style="margin:2px 0 8px;font-size:12px;color:#889">🎯 هدف كل مرحلة: <b style="color:#7affc9">اعش 20 دقيقة</b> لتفوز وتفتح التالية</p>
+  <p style="margin:2px 0 8px;font-size:13px;color:#889">🎯 <b style="color:#7affc9">موجات لا نهائية!</b> كل موجة أشرس — كم موجة تقدر تصمد؟</p>
   <div id="classrow">
     <div class="card class-card" data-class="necro" style="border:2px solid #b48aff; box-shadow:0 0 24px rgba(160,100,255,.4); cursor:pointer">
       <div class="ico">💀</div><h3>النكرومانسر</h3>
@@ -177,7 +176,6 @@
   <button class="btn" id="resumebtn">▶️ استئناف</button><br>
   <button class="btn ghost" id="quitbtn">🏠 العودة للقائمة</button>
   <div style="margin-top:12px;display:flex;gap:8px;justify-content:center">
-    <button class="btn ghost" id="optshake" style="font-size:13px;padding:8px 14px">🫨 الاهتزاز: ON</button>
     <button class="btn ghost" id="optdmg" style="font-size:13px;padding:8px 14px">🔢 أرقام الضرر: ON</button>
   </div>
 </div>
@@ -684,7 +682,7 @@ function spawnEnemy(){
   if(G.special === 'swarm'){ t = ETYPES[2]; }
   else if(avail.length && Math.random() < 0.3){ t = avail[Math.floor(Math.random()*avail.length)]; flags = t; }
   else { const n = Math.min(4, 1+Math.floor(w/2)); t = ETYPES[Math.floor(Math.random()*n)]; }
-  let hpMul = (1+(w-1)*0.16)*G.stageCfg.mods.hp, dmgMul = (1+(w-1)*0.09)*G.stageCfg.mods.dmg,
+  let hpMul = (1+(w-1)*0.30)*G.stageCfg.mods.hp, dmgMul = (1+(w-1)*0.17)*G.stageCfg.mods.dmg,
       xp = t.xp, color = t.color, r = t.r;
   let elite = false;
   if(G.special !== 'elite' && Math.random() < 0.045){ elite = true; hpMul *= 3.2; dmgMul *= 1.5; xp *= 4; r *= 1.4; }
@@ -1123,7 +1121,8 @@ function updateMinions(dt){
     if(m.type === 'archer'){
       if(t){
         const d = Math.hypot(t.x-m.x, t.y-m.y);
-        if(d < 100 || d > 190){ const a = Math.atan2(m.y-t.y, m.x-t.x); m.x += Math.cos(a)*cfg.spd*dt; m.y += Math.sin(a)*cfg.spd*dt; }
+        if(d < 100){ const a = Math.atan2(m.y-t.y, m.x-t.x); m.x += Math.cos(a)*cfg.spd*dt; m.y += Math.sin(a)*cfg.spd*dt; }
+        else if(d > 190){ const a = Math.atan2(t.y-m.y, t.x-m.x); m.x += Math.cos(a)*cfg.spd*dt; m.y += Math.sin(a)*cfg.spd*dt; }
         m.atkCd -= dt;
         if(m.atkCd <= 0){ m.atkCd = 1/cfg.rate;
           const a = Math.atan2(t.y-m.y, t.x-m.x);
@@ -1400,7 +1399,6 @@ function perfTick(ms){
 
 SAVE.opt = SAVE.opt || { shake:true, dmg:true };
 function refreshOptBtns(){
-  $('optshake').textContent = '🫨 الاهتزاز: ' + (SAVE.opt.shake ? 'ON' : 'OFF');
   $('optdmg').textContent = '🔢 أرقام الضرر: ' + (SAVE.opt.dmg ? 'ON' : 'OFF');
 }
 function togglePause(){
@@ -1416,7 +1414,6 @@ function togglePause(){
   }
 }
 $('resumebtn').onclick = ()=>{ if(pause) togglePause(); };
-$('optshake').onclick = ()=>{ SAVE.opt.shake = !SAVE.opt.shake; persist(); refreshOptBtns(); };
 $('optdmg').onclick = ()=>{ SAVE.opt.dmg = !SAVE.opt.dmg; persist(); refreshOptBtns(); };
 $('quitbtn').onclick = ()=>{
   const earned = G.kills + G.wave*15 + (G.bonusSouls||0);
@@ -1442,10 +1439,9 @@ function update(dt){
   const p = G.player;
   G.t += dt;
 
-  // مؤقّت المرحلة — عش 20 دقيقة لتفوز
-  const rem = Math.max(0, G.stageDur - G.t);
-  $('timer').textContent = (G.bossWave?'👹 ':'⏱️ ') + Math.floor(rem/60) + ':' + String(Math.floor(rem%60)).padStart(2,'0');
-  if(rem <= 0){ victory(); return; }
+  // ⏱️ عدّاد صاعد — موجات لا نهائية
+  const el = Math.floor(G.t);
+  $('timer').textContent = (G.bossWave?'👹 ':'⏱️ ') + Math.floor(el/60) + ':' + String(el%60).padStart(2,'0');
 
   let dx = G.joys.dx, dy = G.joys.dy;
   const md = Math.hypot(dx,dy);
@@ -1460,7 +1456,7 @@ function update(dt){
     if(G.betweenT <= 0) startWave();
   } else {
     G.waveT += dt; G.spawnT -= dt;
-    let interval = Math.max(0.22, 1.0 - G.wave*0.055) / G.stageCfg.mods.spawn, n = 1 + Math.floor(G.wave/4);
+    let interval = Math.max(0.16, 0.85 - G.wave*0.05) / G.stageCfg.mods.spawn, n = 1 + Math.floor(G.wave/3);
     if(G.bossWave){ interval = 2.6; n = G.enemies.length > 10 ? 0 : 1; }
     if(G.special === 'swarm'){ interval *= 0.5; n *= 2; }
     if(G.spawnT <= 0){ G.spawnT = interval;
@@ -1759,7 +1755,7 @@ const ZOOM = 0.74; // كاميرا أبعد — ترى مساحة أكبر من 
 function draw(){
   const p = G.player;
   ctx.fillStyle = G.stageCfg.bg; ctx.fillRect(0,0,W,H);
-  const doShake = G.shake && (!SAVE.opt || SAVE.opt.shake);
+  const doShake = false; // الاهتزاز معطّل نهائياً
   const shX = doShake ? rand(-G.shake,G.shake)*ZOOM : 0;
   const shY = doShake ? rand(-G.shake,G.shake)*ZOOM : 0;
   const cx = W/2 - camX*ZOOM + shX, cy = H/2 - camY*ZOOM + shY;
@@ -2415,13 +2411,15 @@ function victory(){
 function gameOver(){
   running = false;
   const earned = G.kills + G.wave*15;
-  SAVE.souls += earned; persist();
+  SAVE.souls += earned;
+  if(G.wave > (SAVE.bestWave||0)){ SAVE.bestWave = G.wave; }
+  persist();
   $('hud').style.display = 'none'; $('stick').style.display = 'none';
   $('dashbtn').style.display = 'none'; $('minimap').style.display = 'none'; $('pausebtn').style.display = 'none';
   $('speedbtn').style.display = 'none'; $('ultbtn').style.display = 'none'; $('bossbar').style.display = 'none';
   $('gameover').querySelector('h1').textContent = '💀 انتهت اللعبة';
   $('gameover').querySelector('h1').style.color = '#ffd76a';
-  $('stats').innerHTML = `${CLASS.ico} ${CLASS.name} • ${G.stageCfg.ico} ${G.stageCfg.name}<br>وصلت للموجة <b>${G.wave}</b><br>القتلى: <b>${G.kills}</b><br>المستوى: <b>${G.player.lvl}</b><br>الوقت: <b>${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</b><br><span style="color:#b48aff">+${earned} 🔮 روح</span>`;
+  $('stats').innerHTML = `${CLASS.ico} ${CLASS.name} • ${G.stageCfg.ico} ${G.stageCfg.name}<br>وصلت للموجة <b>${G.wave}</b> • أفضل موجة: <b>${SAVE.bestWave||G.wave}</b> 🏆<br>القتلى: <b>${G.kills}</b> • المستوى: <b>${G.player.lvl}</b><br>الوقت: <b>${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</b><br><span style="color:#b48aff">+${earned} 🔮 روح</span>`;
   $('gameover').style.display = 'flex';
 }
 document.querySelectorAll('.class-card').forEach(c=>{
